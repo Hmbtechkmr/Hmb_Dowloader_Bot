@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: tg-extract
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: python main.py
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: API_ID
+        sync: false
+      - key: API_HASH
+        sync: false
+      - key: SESSION_STRING
+        sync: false
+      - key: BOT_TOKEN
+        sync: false
+      - key: ALLOWED_USER_IDS
+        sync: false
+      - key: MAX_MB
+        value: "1900"
+      - key: PAUSE
+        value: "1.5"
+      - key: PYTHON_VERSION
+        value: "3.11.9"
